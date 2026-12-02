@@ -26,6 +26,16 @@ muShenzhen（10 个版式）、Garage（2 个版式）、Human Flourishing（3 �
 
 [源码与开发说明](tools/duotone/README.md) · [云端开发交接](tools/duotone/docs/HANDOFF.md)
 
+## 小红书工具
+
+[![mushenzhen 影像 Products 模式实际导出](assets/previews/xhs-photo-studio.jpg)](tools/xhs-photo-studio/README.md)
+
+*海报展示工具实际导出结果：Products 模式（03），物件抠图，荧光绿边框，1080 × 1440。*
+
+**[mushenzhen 影像（小红书小工具）](tools/xhs-photo-studio/README.md)** — 上传照片，选择模式、配色和参数，在本机生成带目录编号和边框的海报并发布笔记；只在小红书 App 内运行。
+
+[源码与开发说明](tools/xhs-photo-studio/README.md)
+
 ## Social Layer 活动封面 · V3
 
 <p><a href="templates/sola-covers/examples/SVG/opening.svg"><img src="templates/sola-covers/examples/PNG/opening.png" width="24%" alt="开幕仪式"></a><a href="templates/sola-covers/examples/SVG/hardware.svg"><img src="templates/sola-covers/examples/PNG/hardware.png" width="24%" alt="硬件周"></a><a href="templates/sola-covers/examples/SVG/biotech.svg"><img src="templates/sola-covers/examples/PNG/biotech.png" width="24%" alt="生物科技周"></a><a href="templates/sola-covers/examples/SVG/ai.svg"><img src="templates/sola-covers/examples/PNG/ai.png" width="24%" alt="AI 周"></a></p>
@@ -158,6 +168,6 @@ muShenzhen（10 个版式）、Garage（2 个版式）、Human Flourishing（3 �
 
 **视觉元素和模板允许商用，必须注明 mushenzhen。**可在作品页脚、随图发布文案或网页 credits 中署名；具体建议见 [使用说明](USAGE.md)。Logo 遵循品牌指南，不因使用素材而暗示官方背书。
 
-本仓库含 Photo Studio 源码，以及日历、City Maker 人物海报、Future, Unboxed 产品海报、明日出厂工厂参访海报和未来实验活动海报模板；模板附所用字体与 SIL OFL 许可；软件代码许可尚未指定。海报包含的照片与第三方素材不自动适用视觉元素与模板的授权。尚未指定标准公开许可证，使用要求以 USAGE.md 为准。
+本仓库含 Photo Studio 与 mushenzhen 影像（小红书小工具）源码，以及日历、City Maker 人物海报、Future, Unboxed 产品海报、明日出厂工厂参访海报和未来实验活动海报模板；模板与影像小工具附所用字体与 SIL OFL 许可；软件代码许可尚未指定。海报包含的照片与第三方素材不自动适用视觉元素与模板的授权。尚未指定标准公开许可证，使用要求以 USAGE.md 为准。
 
 品牌包版本 0.1。日历模板附本届日程初稿，不构成活动确认承诺，请向主办方核对。

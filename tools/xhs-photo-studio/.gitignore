@@ -1,0 +1,24 @@
+# dependencies and caches
+node_modules
+node_modules/
+tools-tmp/node_modules/
+.cache/
+**/.cache/
+*.log
+.DS_Store
+
+# ephemeral login / QR artefacts (not part of the tool)
+auth-qr*.png
+
+# regenerable build output and a stale source backup
+tools-tmp/out-seg/
+tools-tmp/src-v1-backup/
+
+# duotone ignores every zip. This directory keeps the Xiaohongshu upload package.
+*.zip
+!mushenzhen-photo-studio-v1.3.zip
+
+build/
+.wrangler/
+.env
+.env.*

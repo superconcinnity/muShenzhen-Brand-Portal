@@ -1,0 +1,10 @@
+{
+  "name": "mushenzhen-photo-studio",
+  "private": true,
+  "description": "dev-only lint config; the shipped zip is src/ only",
+  "standard": {
+    "env": ["browser"],
+    "globals": ["alert"],
+    "ignore": ["src/assets/seg/", "tools-tmp/", "ref/", "release/"]
+  }
+}
