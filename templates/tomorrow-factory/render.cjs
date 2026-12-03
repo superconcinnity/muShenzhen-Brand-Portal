@@ -12,7 +12,7 @@ function allowedKeys(value,keys,name){
 (async()=>{
  fs.mkdirSync(output,{recursive:true});
  fs.writeFileSync(path.join(output,'render-status.json'),JSON.stringify({status:'running',runAt},null,2));
- const config=JSON.parse(fs.readFileSync(configPath,'utf8'));
+ const config=JSON.parse(fs.readFileSync(configPath,'utf8').replace(/^\uFEFF/, ''));
  if(!isRecord(config))throw Error('配置必须为JSON对象');
  allowedKeys(config,['theme','image','titleZh','titleEn','metadata'],'配置');
  if(!isRecord(config.image))throw Error('image 必须为包含src的对象');
@@ -47,7 +47,7 @@ function allowedKeys(value,keys,name){
  const fields=[{key:'titleZh',id:'title-zh',x:110,y:2380,family:'Plex',weight:500},{key:'titleEn',id:'title-en',x:110,y:2600,family:'Chakra',weight:600}];
  for(const f of fields){
   const tag=`<g id="${f.id}"><text x="${f.x}" y="${f.y}" fill="${foreground}" font-family="${f.family}" font-size="200" font-weight="${f.weight}" style="white-space:pre">${escape(config[f.key])}</text></g>`;
-  svg=svg.replace(new RegExp(`<g id="${f.id}">[\\s\\S]*?</g>`),tag);
+  svg=svg.replace(new RegExp(`<g id="${f.id}">[\\s\\S]*?</g>`),() => tag);
  }
  fs.mkdirSync(output,{recursive:true});
  const svgPath=path.join(output,'poster.svg');fs.writeFileSync(svgPath,svg);

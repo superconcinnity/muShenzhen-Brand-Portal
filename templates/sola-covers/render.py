@@ -113,7 +113,11 @@ def draw(event, config_dir, out):
         label('title-zh', 38, 920, chinese, 62, 1005, chinese=True)
     label('date', 37, 1050, start.strftime('%m.%d'), 90, 280, GREEN)
     label('weekday', 324, 1047, WEEK[start.weekday()], 37, 105, GREEN)
-    label('time', 1043, 1048, f'{start:%H:%M}–{end:%H:%M}', 65, 582, GREEN, right=True)
+    end_format = '%H:%M'
+    if start.date() != end.date():
+        end_format = '%m.%d %H:%M' if start.year == end.year else '%Y.%m.%d %H:%M'
+    time_range = f'{start:%H:%M}–{end.strftime(end_format)}'
+    label('time', 1043, 1048, time_range, 65, 582, GREEN, right=True)
     with tempfile.TemporaryDirectory(dir=out) as temp:
         temp = Path(temp).resolve()
         svg, png = temp/'editable.svg', temp/'cover.png'
@@ -139,7 +143,7 @@ def main():
     args = parser.parse_args()
     if not NATIVE and not shutil.which('inkscape'):
         parser.error('Install hb-view and rsvg-convert, or Inkscape and Pillow')
-    data = json.loads(args.config.read_text(encoding='utf-8'))
+    data = json.loads(args.config.read_text(encoding='utf-8-sig'))
     records = data if isinstance(data, list) else [data]
     keys = [r['key'] for r in records]
     if not keys or len(set(keys)) != len(keys) or not all(re.fullmatch(r'[A-Za-z0-9_-]+', k) for k in keys):

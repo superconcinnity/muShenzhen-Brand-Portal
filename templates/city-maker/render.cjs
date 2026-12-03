@@ -6,7 +6,7 @@ const root = __dirname;
 const configPath = process.argv[2] ? path.resolve(process.argv[2]) : path.join(root,'content.json');
 const outputDir = process.argv[3] ? path.resolve(process.argv[3]) : path.join(root,'output');
 const htmlPath = process.argv[3] ? path.join(outputDir,'index.html') : path.join(root,'index.html');
-const c = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+const c = JSON.parse(fs.readFileSync(configPath, 'utf8').replace(/^\uFEFF/, ''));
 const rules = require('./template-rules.json');
 require('./validate.cjs').validate(c);
 for(const key of Object.keys(rules.fields)) c[key]=c[key].trim();
@@ -112,7 +112,7 @@ ${c.testOnly ? text("模板测试 · 非活动嘉宾",990,1718,23,'style="font-w
  }
  const rendered=await page.locator('svg').evaluate(n=>n.outerHTML);
  fs.writeFileSync(path.join(outputDir,'poster.svg'),rendered);
- fs.writeFileSync(htmlPath,html.replace(svg,rendered));
+ fs.writeFileSync(htmlPath,html.replace(svg,() => rendered));
  fs.writeFileSync(path.join(outputDir,'layout.json'),JSON.stringify(labels,null,2));
  const metrics = await page.locator('text').evaluateAll(nodes=>nodes.map(n=>({text:n.textContent,x:n.getBBox().x,width:n.getBBox().width})));
  if(metrics.some(n=>n.x+n.width>1368))throw new Error('Text exceeds poster width: '+JSON.stringify(metrics));

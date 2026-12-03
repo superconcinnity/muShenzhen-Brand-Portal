@@ -31,3 +31,5 @@
 下载并解压模板包，打开品牌目录的 index.html。文字修改后保存的 HTML 请留在该目录，与 assets 和 fonts 一起转发。Agent 先读取 AGENTS.md，再读取所选品牌的 template.json。安装包内字体可减少 PPT 在不同电脑上的字体替换。
 
 视觉素材来源：mushenzhen。使用要求见 [USAGE.md](../../USAGE.md)。
+
+维护下载包时，运行 `python3 templates/presentations/package_downloads.py`，再提交更新后的 ZIP。

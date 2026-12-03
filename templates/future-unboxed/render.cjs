@@ -3,7 +3,7 @@ const root=__dirname;
 const configPath=process.argv[2]?path.resolve(process.argv[2]):path.join(root,'content.json');
 const outputDir=process.argv[3]?path.resolve(process.argv[3]):path.join(root,'output');
 const isTest=Boolean(process.argv[3]);
-const content=JSON.parse(fs.readFileSync(configPath,'utf8'));
+const content=JSON.parse(fs.readFileSync(configPath,'utf8').replace(/^\uFEFF/, ''));
 const grid=JSON.parse(fs.readFileSync(path.join(root,'grid.json'),'utf8'));
 // Optional product-title width stays on the same shared grid.
 if(content.productLayout){
@@ -44,7 +44,7 @@ const paths=[...brand.matchAll(/<path\b[^>]*\/>/g)].map(m=>m[0].replaceAll('fill
 const dataScript='window.POSTER_DATA='+JSON.stringify({grid,content,symbols:{slash:paths[0],hourglass:paths.slice(1,4).join('')}}).replaceAll('<','\\u003c')+';';
 if(isTest){
  const base=path.relative(outputDir,root).split(path.sep).join('/')+'/';
- let html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace('<head>','<head><base href="'+base+'">').replace('<script src="data.js"></script>','<script>'+dataScript+'</script>');
+ let html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace('<head>',() => '<head><base href="'+base+'">').replace('<script src="data.js"></script>',() => '<script>'+dataScript+'</script>');
  fs.writeFileSync(htmlPath,html);
 }else fs.writeFileSync(path.join(root,'data.js'),dataScript);
 

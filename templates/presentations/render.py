@@ -5,7 +5,7 @@ from pathlib import Path
 
 def render(content_path,output):
  root=Path(__file__).resolve().parent
- content=json.loads(content_path.read_text(encoding='utf-8'))
+ content=json.loads(content_path.read_text(encoding='utf-8-sig'))
  brand=content.get('brand')
  if brand not in ('mushenzhen','garage','human-flourishing'):raise ValueError('brand 必须为 mushenzhen、garage 或 human-flourishing')
  folder=root/brand
@@ -32,7 +32,10 @@ def render(content_path,output):
  output.parent.mkdir(parents=True,exist_ok=True)
  for asset in ['assets','fonts']:shutil.copytree(folder/asset,output.parent/asset,dirs_exist_ok=True)
  output.write_text(text,encoding='utf-8')
- print(f'已生成 {len(sections)} 页：{output}')
+ try:
+  print(f'已生成 {len(sections)} 页：{output}')
+ except UnicodeEncodeError:
+  print(f'Generated {len(sections)} slides.')
 if __name__=='__main__':
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('content',type=Path);parser.add_argument('output',type=Path);args=parser.parse_args()
  try:render(args.content,args.output)

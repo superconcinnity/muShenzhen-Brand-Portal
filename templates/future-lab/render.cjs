@@ -12,7 +12,7 @@ const json=x=>JSON.stringify(x).replaceAll('<','\\u003c');
 (async()=>{
  fs.mkdirSync(output,{recursive:true});fs.writeFileSync(path.join(output,'render-status.json'),JSON.stringify({status:'running',runAt}));
  if(!fs.existsSync(configPath))throw Error('找不到配置文件：'+configPath+'。请从content-template.json复制一份新配置。');
- let content;try{content=JSON.parse(fs.readFileSync(configPath,'utf8'));}catch{throw Error('配置文件JSON格式不正确，请检查逗号、引号和括号。');}
+ let content;try{content=JSON.parse(fs.readFileSync(configPath,'utf8').replace(/^\uFEFF/, ''));}catch{throw Error('配置文件JSON格式不正确，请检查逗号、引号和括号。');}
  keys(content,['image','event','description','organizer','metadata'],'配置');
  keys(content.image,['src','position'],'image');line(content.image.src,'image.src');
  const positions=['center','top','bottom','left','right'];const position=content.image.position===undefined?'center':content.image.position;if(!positions.includes(position))throw Error('image.position只能为center/top/bottom/left/right');content.image.position=position;
@@ -28,7 +28,7 @@ const json=x=>JSON.stringify(x).replaceAll('<','\\u003c');
  if(!process.argv[3])fs.writeFileSync(path.join(root,'data.js'),'window.POSTER_DATA='+json(data)+';');
  const embedded=JSON.parse(JSON.stringify(data));embedded.content.image.src='data:image/webp;base64,'+imageBuffer.toString('base64');
  let css=fs.readFileSync(path.join(root,'style.css'),'utf8');css=css.replace(/url\('([^']+)'\)/g,(_,file)=>{const mime=file.endsWith('.woff2')?'font/woff2':'font/ttf';return`url(data:${mime};base64,${fs.readFileSync(path.join(root,file)).toString('base64')})`;});
- let html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>').replace('<script src="data.js"></script>','<script>window.POSTER_DATA='+json(embedded)+';</script>').replace('<script src="app.js"></script>','<script>'+fs.readFileSync(path.join(root,'app.js'),'utf8')+'</script>');
+ let html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace('<link rel="stylesheet" href="style.css">',() => '<style>'+css+'</style>').replace('<script src="data.js"></script>',() => '<script>window.POSTER_DATA='+json(embedded)+';</script>').replace('<script src="app.js"></script>',() => '<script>'+fs.readFileSync(path.join(root,'app.js'),'utf8')+'</script>');
  const htmlPath=path.join(output,'poster.html');fs.writeFileSync(htmlPath,html);
  let browser;try{browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});}catch{throw Error('浏览器未就绪。请先执行npm run setup；已有Chrome时，可按README设置CHROME_PATH。');}
  try{
