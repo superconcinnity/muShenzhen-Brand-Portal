@@ -6,6 +6,16 @@ a city for makers
 
 这里提供 mushenzhen 的标准 Logo、视觉元素、品牌指南与 Agent 可读数据。视觉元素和模板允许商用，**使用时必须提到 mushenzhen**。例如：视觉素材来源：mushenzhen。完整说明见 [USAGE.md](USAGE.md)。
 
+## 把仓库交给你的 Agent
+
+复制下面这句话，把方括号换成你这次要做的东西，附上照片和文案即可。
+
+> 请使用 https://github.com/superconcinnity/muShenzhen-Brand-Portal 。从仓库根目录的 AGENTS.md 开始，为我制作［作品用途、主体、发布场景］，按对应模板导出，检查成品并给我文件链接。
+
+比如：“用附件里的肖像和简介做一张 City Maker 嘉宾海报，给我高清 PNG。” 换成产品图时，可以直接说：“这次用 Future, Unboxed 做这款眼镜的产品海报。”
+
+[按用途查看全部模板、工具和导出格式](AGENT-GUIDE.md#先选这次要交付的作品)
+
 ## 品牌演示模板 · PPT / HTML
 
 [![品牌演示模板预览：muShenzhen、Garage、Human Flourishing](assets/previews/presentation-kit.png?v=2)](https://superconcinnity.github.io/muShenzhen-Brand-Portal/templates/presentations/)
@@ -26,15 +36,13 @@ muShenzhen（10 个版式）、Garage（2 个版式）、Human Flourishing（3 �
 
 [源码与开发说明](tools/duotone/README.md) · [云端开发交接](tools/duotone/docs/HANDOFF.md)
 
-## 小红书工具
+## muShenzhen 照片海报生成器
 
-[![mushenzhen 影像 Products 模式实际导出](assets/previews/xhs-photo-studio.jpg)](tools/xhs-photo-studio/README.md)
+[![照片海报生成器，右侧为 Products 模式的完整导出样张](assets/previews/photo-poster-maker.png)](tools/xhs-photo-studio/README.md)
 
-*海报展示工具实际导出结果：Products 模式（03），物件抠图，荧光绿边框，1080 × 1440。*
+在小红书 App 内上传人物、现场或产品照片，选择模式与配色，生成带品牌边框和目录编号的 **3:4 海报**。
 
-**[mushenzhen 影像（小红书小工具）](tools/xhs-photo-studio/README.md)** — 上传照片，选择模式、配色和参数，在本机生成带目录编号和边框的海报并发布笔记；只在小红书 App 内运行。
-
-[源码与开发说明](tools/xhs-photo-studio/README.md)
+[工具说明与使用方式](tools/xhs-photo-studio/README.md) · [查看 Products 原尺寸样张（1080 × 1440）](assets/previews/xhs-photo-studio.jpg)
 
 ## Social Layer 活动封面 · V3
 
@@ -49,10 +57,6 @@ muShenzhen（10 个版式）、Garage（2 个版式）、Human Flourishing（3 �
 [![日历模板预览](templates/calendar/preview.png)](templates/calendar/README.md)
 
 [Agent 制作规则](templates/calendar/AGENTS.md) · [示例指令](templates/calendar/docs/PROMPTS.md) · [可编辑活动数据](templates/calendar/content.js)
-
-可直接告诉你的 Agent：
-
-> 下载本仓库，进入 templates/calendar，先读 AGENTS.md。按我的最新活动信息更新日历，提炼短标题、保持统一字号，运行检查并导出 PNG 和 SVG。
 
 当前模板附 2026.11.29–12.18 日程初稿，最终安排请向主办方核对。三张第三方照片仅作版式示例，不属于模板商用授权，使用前请核实授权或更换自有照片。
 
@@ -168,6 +172,6 @@ muShenzhen（10 个版式）、Garage（2 个版式）、Human Flourishing（3 �
 
 **视觉元素和模板允许商用，必须注明 mushenzhen。**可在作品页脚、随图发布文案或网页 credits 中署名；具体建议见 [使用说明](USAGE.md)。Logo 遵循品牌指南，不因使用素材而暗示官方背书。
 
-本仓库含 Photo Studio 与 mushenzhen 影像（小红书小工具）源码，以及日历、City Maker 人物海报、Future, Unboxed 产品海报、明日出厂工厂参访海报和未来实验活动海报模板；模板与影像小工具附所用字体与 SIL OFL 许可；软件代码许可尚未指定。海报包含的照片与第三方素材不自动适用视觉元素与模板的授权。尚未指定标准公开许可证，使用要求以 USAGE.md 为准。
+本仓库含 Photo Studio 与 muShenzhen 照片海报生成器源码，以及日历、City Maker 人物海报、Future, Unboxed 产品海报、明日出厂工厂参访海报和未来实验活动海报模板；模板与影像小工具附所用字体与 SIL OFL 许可；软件代码许可尚未指定。海报包含的照片与第三方素材不自动适用视觉元素与模板的授权。尚未指定标准公开许可证，使用要求以 USAGE.md 为准。
 
 品牌包版本 0.1。日历模板附本届日程初稿，不构成活动确认承诺，请向主办方核对。

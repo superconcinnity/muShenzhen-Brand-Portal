@@ -1,0 +1,40 @@
+name: Poster exports on Windows
+on:
+  pull_request:
+    paths:
+      - 'render-poster.cjs'
+      - 'templates/city-maker/**'
+      - 'templates/future-unboxed/**'
+      - 'templates/tomorrow-factory/**'
+      - 'templates/future-lab/**'
+      - '.github/workflows/poster-routing.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: brand portal
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Export each poster while the working directory is the calendar
+        working-directory: brand portal/templates/calendar
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          foreach ($id in 'city-maker','future-unboxed','tomorrow-factory','future-lab') {
+            npm --prefix "../$id" ci
+            npm --prefix "../$id" run setup
+            node ../../render-poster.cjs $id "../$id/content.json"
+            $images = @(Get-ChildItem "../../output/$id/run-*/poster.png")
+            if ($images.Count -ne 1 -or $images[0].Length -eq 0) {
+              throw "Missing $id poster"
+            }
+          }
+          if (Test-Path output) { throw 'Poster export wrote into the calendar' }
