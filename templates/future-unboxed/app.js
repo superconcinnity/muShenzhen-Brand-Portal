@@ -43,6 +43,8 @@ for(let row=0,py=4*unit;py<=54*unit;row++,py+=subgrid){
   const topBand=py<focusBox.y-unit;
   const sideBand=py>=focusBox.y-unit&&py<=focusBox.y+focusBox.height+3*unit&&(px<focusBox.x||px>focusBox.x+focusBox.width);
   const lowerLeft=py>=focusBox.y+focusBox.height+4*unit&&py<=y(53)&&px<=x(2);
+  // Reserve the partner logo plus 30px clear space and symbol radius.
+  if(px>margin-40&&px<margin+155+40&&py>margin-40&&py<margin+45+40)continue;
   const decor=content.decoration;
   if(decor){
    if(decor.mode==='none')continue;

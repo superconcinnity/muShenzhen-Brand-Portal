@@ -8,3 +8,6 @@
 .series > span{overflow:clip}
 
 .test-note{position:absolute;left:80px;top:1610px;font:400 16px Plex;color:#dfff2f;opacity:.7}
+
+/* Official partner mark, aligned to the template safety margin. */
+.poster > .partner-logo{position:absolute;left:var(--margin);top:var(--margin);height:45px;width:auto;object-fit:contain;z-index:2}
