@@ -4,7 +4,9 @@
 
 [Agent 执行规则](AGENTS.md) · [完整设计与适配规则](RULES.md) · [自然语言指令示例](PROMPTS.md) · [素材说明](ASSETS.md)
 
-![默认示例](examples/default-preview.png)
+![默认示例：左上角含小红书科技 Logo](examples/default-preview-xiaohongshu.png)
+
+当前模板已加入小红书科技 Logo：位于左上角，上、左各留 80px 安全边距，周围装饰自动避让；mushenzhen Logo 保留在底部。
 
 ## 下载与首次运行
 

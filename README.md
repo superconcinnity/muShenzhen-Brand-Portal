@@ -101,7 +101,7 @@ muShenzhen（10 个版式）、Garage（2 个版式）、Human Flourishing（3 �
 
 替换产品图片与文案即可按统一网格出图。包含高亮窗口、背景环绕装饰、顶部安全区、引导线留白及长标题规则；附品牌字体、许可、锁定依赖和可运行示例。前景范围及主体比例需逐图标定并视觉检查。
 
-<a href="templates/future-unboxed/examples/default-preview.png"><img src="templates/future-unboxed/examples/default-preview.png" width="342" alt="Future, Unboxed 产品海报模板预览"></a>
+<a href="templates/future-unboxed/examples/default-preview-xiaohongshu.png"><img src="templates/future-unboxed/examples/default-preview-xiaohongshu.png" width="342" alt="Future, Unboxed 产品海报模板预览"></a>
 
 ## 明日出厂 · 工厂参访海报模板
 
