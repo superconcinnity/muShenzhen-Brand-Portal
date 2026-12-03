@@ -7,6 +7,7 @@ on:
       - 'templates/future-unboxed/**'
       - 'templates/tomorrow-factory/**'
       - 'templates/future-lab/**'
+      - 'templates/presentations/**'
       - '.github/workflows/poster-routing.yml'
 
 permissions:
@@ -22,6 +23,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Verify downloadable presentation kits
+        working-directory: brand portal
+        run: python templates/presentations/tests/check_downloads.py
       - name: Export each poster while the working directory is the calendar
         working-directory: brand portal/templates/calendar
         shell: pwsh
@@ -31,10 +35,22 @@ jobs:
           foreach ($id in 'city-maker','future-unboxed','tomorrow-factory','future-lab') {
             npm --prefix "../$id" ci
             npm --prefix "../$id" run setup
-            node ../../render-poster.cjs $id "../$id/content.json"
+            $config = Get-Content -Raw -Encoding utf8 "../$id/content.json"
+            if ($id -eq 'future-lab') {
+              $data = $config | ConvertFrom-Json
+              $data.event.en = 'R&D $$'
+              $config = $data | ConvertTo-Json -Depth 20
+            }
+            $inputPath = Join-Path $env:RUNNER_TEMP "$id with BOM.json"
+            [IO.File]::WriteAllText($inputPath, $config, [Text.UTF8Encoding]::new($true))
+            node ../../render-poster.cjs $id $inputPath
             $images = @(Get-ChildItem "../../output/$id/run-*/poster.png")
             if ($images.Count -ne 1 -or $images[0].Length -eq 0) {
               throw "Missing $id poster"
+            }
+            if ($id -eq 'future-lab') {
+              $html = Get-Content -Raw -Encoding utf8 (Join-Path $images[0].DirectoryName 'poster.html')
+              if (-not $html.Contains('"en":"R&D $$"')) { throw 'Event title changed during export' }
             }
           }
           if (Test-Path output) { throw 'Poster export wrote into the calendar' }
