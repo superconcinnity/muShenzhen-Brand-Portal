@@ -1,3 +1,7 @@
-# Repository entry for agents
+# 从这里开始
 
-Read AGENT-GUIDE.md first. For official key visual extensions (square/landscape/portrait, theme posters), read assets/key-visuals/system/README.md and contract.json before designing. The square layout grid applies to both background blocks and decorative symbols; it is distinct from the internal full-logo grid. Use canonical assets, not retyped/generated imitations. Run checks against the actual exported SVG and inspect the rendered image. Named templates have local AGENTS.md and remain governed by their own approved rules.
+每次接到新的出图需求，先按根目录 [AGENT-GUIDE.md](AGENT-GUIDE.md) 的选型表确定交付物，再读对应目录的说明。当前工作目录、上次交付的路径、图片里出现的日期都不能决定模板。若只收到仓库链接或“做张图”，询问作品用途。修改上一张作品时可以沿用其模板。
+
+四套系列海报使用根目录 `render-poster.cjs`，显式传入模板 ID 和本次配置。其他类型按选型表进入各自工作流。交付前打开本次生成的文件，检查画面并返回具体文件路径。
+
+官方主题主视觉延展先读 [网格规则](assets/key-visuals/system/README.md) 与 [contract.json](assets/key-visuals/system/contract.json)。背景色块与装饰符号共用正方形网格，Logo 有独立的构造网格。使用原始品牌资产，校验导出的 SVG 并查看实际渲染图。各命名模板遵循目录内已确认的版式规则。

@@ -1,3 +1,4 @@
+const { pathToFileURL } = require('node:url');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
@@ -92,7 +93,7 @@ ${c.testOnly ? text("模板测试 · 非活动嘉宾",990,1718,23,'style="font-w
  const browser=await chromium.launch(opts);
  try {
  const page=await browser.newPage({viewport:{width:2631,height:3509},deviceScaleFactor:1});
- await page.goto('file://'+htmlPath);
+ await page.goto(pathToFileURL(htmlPath).href);
  await page.evaluate(()=>document.fonts.ready);
  if(!await page.evaluate(()=>document.fonts.check('700 150px Chakra')&&document.fonts.check('600 60px Plex')&&document.fonts.check('400 43px Plex'))) throw new Error('Font loading failed');
  await page.evaluate(right=>{

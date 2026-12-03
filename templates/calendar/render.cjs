@@ -1,3 +1,4 @@
+const { pathToFileURL } = require('node:url');
 // npm install --no-save playwright; then: node render.cjs
 const fs=require('node:fs');
 const path=require('node:path');
@@ -11,7 +12,7 @@ const checkOnly=process.argv.includes('--check');
  const out=path.join(__dirname,'output');fs.mkdirSync(out,{recursive:true});
  const page=await browser.newPage({viewport:{width:1586,height:1640},deviceScaleFactor:1});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('file://'+path.join(__dirname,'index.html'));await page.evaluate(()=>document.fonts.ready);
+ await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href);await page.evaluate(()=>document.fonts.ready);
  if(!checkOnly)await page.locator('#calendar').screenshot({path:path.join(out,'calendar.png')});
  const serialized=await page.locator('#calendar').evaluate(e=>e.outerHTML);
  const embedded=serialized.replace('assets/ChakraPetch-Bold.ttf', 'data:font/ttf;base64,'+fs.readFileSync(path.join(__dirname,'assets/ChakraPetch-Bold.ttf')).toString('base64')).replace(/href="assets\/([^\"]+)"/g,(_,name)=>{const ext=path.extname(name);const mime={'.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg'}[ext];if(!mime)throw Error('Unsupported image: '+name);return `href="data:${mime};base64,${fs.readFileSync(path.join(__dirname,'assets',name)).toString('base64')}"`});
