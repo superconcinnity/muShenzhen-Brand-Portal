@@ -1,0 +1,16 @@
+{
+  "theme": "intelligence",
+  "full_title": "AI 硬件手作课：亲手做一个「门外安全哨兵」 / AI Hardware Craft for Total Beginners",
+  "title_en": [
+    "AI HARDWARE CRAFT",
+    "FOR TOTAL BEGINNERS"
+  ],
+  "title_zh": "AI 硬件手作课：门外安全哨兵",
+  "session": "HERSTORY · TAKE-HOME KIT INCLUDED",
+  "start": "2026-12-16T16:00:00+08:00",
+  "end": "2026-12-16T18:00:00+08:00",
+  "image_fit": "slice",
+  "key": "herstory-ai-hardware-circuit-signal",
+  "image": "../assets/composed/circuit-signal.png",
+  "image_background": "#212121"
+}
